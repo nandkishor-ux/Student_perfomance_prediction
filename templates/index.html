@@ -99,7 +99,7 @@
 <body>
     <div class="card">
         <h2>🎓 Student Score Predictor</h2>
-        <p class="subtitle">Predict math score based on student profile</p>
+        <p class="subtitle">Educational demonstration only; not for student assessment or selection.</p>
 
         <form action="/predict" method="POST">
             <div class="form-group">
@@ -124,12 +124,12 @@
             <div class="form-group">
                 <label>Parental Level of Education</label>
                 <select name="parent_edu">
-                    <option value="0">Some High School</option>
-                    <option value="1">High School</option>
-                    <option value="2">Some College</option>
-                    <option value="3">Associate's Degree</option>
-                    <option value="4">Bachelor's Degree</option>
-                    <option value="5">Master's Degree</option>
+                    <option value="5">Some High School</option>
+                    <option value="2">High School</option>
+                    <option value="4">Some College</option>
+                    <option value="0">Associate's Degree</option>
+                    <option value="1">Bachelor's Degree</option>
+                    <option value="3">Master's Degree</option>
                 </select>
             </div>
 
@@ -144,8 +144,8 @@
                 <div class="form-group">
                     <label>Test Prep Course</label>
                     <select name="test_prep">
-                        <option value="0">None</option>
-                        <option value="1">Completed</option>
+                        <option value="1">None</option>
+                        <option value="0">Completed</option>
                     </select>
                 </div>
             </div>
@@ -153,18 +153,19 @@
             <div class="row">
                 <div class="form-group">
                     <label>Reading Score</label>
-                    <input type="number" name="reading_score" min="0" max="100" placeholder="0 - 100">
+                    <input type="number" name="reading_score" min="0" max="100" required placeholder="0 - 100">
                 </div>
                 <div class="form-group">
                     <label>Writing Score</label>
-                    <input type="number" name="writing_score" min="0" max="100" placeholder="0 - 100">
+                    <input type="number" name="writing_score" min="0" max="100" required placeholder="0 - 100">
                 </div>
             </div>
 
             <button type="submit">Predict Math Score →</button>
         </form>
 
-        {% if prediction %}
+        {% if error %}<p role="alert">{{ error }}</p>{% endif %}
+        {% if prediction is defined %}
         <div class="result">
             <h3>Predicted Math Score</h3>
             <div class="score">{{ prediction }}</div>
