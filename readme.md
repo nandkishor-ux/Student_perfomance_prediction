@@ -48,7 +48,7 @@ This project builds an end-to-end ML pipeline to predict a student's **math scor
 ```
 Student_perfomance_prediction/
 │
-├── student_performances_prediction.ipynb   # Main notebook (EDA + Model)
+├── student_performance_prediction.ipynb   # Main notebook (EDA + Model)
 ├── StudentsPerformance.csv                 # Dataset (Kaggle)
 ├── actual_vs_predicted.png                 # Model output visualization
 ├── feature_importance.png                  # Feature importance chart
@@ -99,3 +99,12 @@ jupyter notebook student_performances_prediction.ipynb
 - GitHub: [@nandkishor-ux](https://github.com/nandkishor-ux)
 - Email: nandkishor0720@gmail.com
 -
+
+## Flask demo
+
+```bash
+pip install -r requirements.txt
+python app.py
+```
+
+Open http://127.0.0.1:5000. The form's categorical values follow the notebook's label encoding. The bundled model is an educational artifact; do not use demographic predictions to make decisions about students. Only load trusted model files. If scikit-learn reports a pickle-version mismatch, retrain using the notebook in your installed version.
